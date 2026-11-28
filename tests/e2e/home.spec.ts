@@ -14,7 +14,11 @@ function countFeaturedProjects(): number {
     .filter((f) => f.endsWith('.mdx'))
     .filter((f) => {
       const text = fs.readFileSync(path.join(dir, f), 'utf8');
-      return /^featured:\s*true\s*$/m.test(text) && !/^consumer:\s*true\s*$/m.test(text);
+      // Mirrors the home page rule: featured, not consumer, and not the
+      // running app, which has its own showcase section above the grid.
+      return (
+        /^featured:\s*true\s*$/m.test(text) && !/^consumer:\s*true\s*$/m.test(text) && !/^id:\s*running-app\s*$/m.test(text)
+      );
     }).length;
 }
 

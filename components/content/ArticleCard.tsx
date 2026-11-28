@@ -16,11 +16,12 @@ export function ArticleCard({
       <p className="text-xs text-fg-muted">
         <time dateTime={meta.date}>{dateLabel}</time> · {minutesLabel}
       </p>
-      <h3 className="mt-2 text-xl font-semibold">
+      {/* h2: the blog list page has an h1, so article titles are the next level. */}
+      <h2 className="mt-2 text-xl font-semibold">
         <Link href={`/blog/${meta.slug}`} className="hover:text-accent">
           {meta.title}
         </Link>
-      </h3>
+      </h2>
       <p className="mt-2 text-sm leading-7 text-fg-muted">{meta.summary}</p>
     </Card>
   );
