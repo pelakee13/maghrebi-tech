@@ -36,12 +36,17 @@ export default async function HomePage({ params }: Props) {
   const pt = await getTranslations('projectType');
   const { meta } = getHomePage(locale);
   const services = getServices(locale).map((s) => s.meta);
+  const allProjects = getProjects(locale).map((p) => p.meta);
+  // The running app has its own showcase section after the hero, so it is
+  // looked up here, before the Featured work grid excludes it (otherwise
+  // the showcase itself would disappear too).
+  const running = allProjects.find((p) => p.id === 'running-app');
   // Homepage stays business-focused: consumer/hobby projects live on /portfolio only.
-  const projects = getProjects(locale)
-    .filter((p) => p.meta.featured && !p.meta.consumer)
-    .map((p) => p.meta);
+  // The running app is excluded from the grid because it already has its own
+  // showcase section directly after the hero; listing it again in Featured
+  // work duplicated it on the home page.
+  const projects = allProjects.filter((p) => p.featured && !p.consumer && p.id !== 'running-app');
   const typeLabels = { 'web-app': pt('web-app'), bot: pt('bot'), 'mobile-app': pt('mobile-app'), website: pt('website') };
-  const running = projects.find((p) => p.id === 'running-app');
 
   return (
     <>

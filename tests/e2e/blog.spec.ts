@@ -26,10 +26,10 @@ test('blog list shows the articles and they open', async ({ page }) => {
   await page.goto('/en/blog');
   const expected = publishedArticleCount('en');
   expect(expected).toBeGreaterThan(0);
-  await expect(page.locator('main h3')).toHaveCount(expected);
+  await expect(page.locator('main h2')).toHaveCount(expected);
   const hrefs = (
     await page
-      .locator('main h3 a')
+      .locator('main h2 a')
       .evaluateAll((els) => els.map((el) => el.getAttribute('href')))
   ).filter((href): href is string => href !== null);
   expect(hrefs).toHaveLength(expected);
@@ -45,13 +45,13 @@ test('blog list shows the articles and they open', async ({ page }) => {
 
 test('Heli case study is published in both locales', async ({ page }) => {
   await page.goto('/en/blog');
-  await expect(page.locator('main h3 a[href="/en/blog/heli-beauty-studio-case-study"]')).toBeVisible();
-  await page.locator('main h3 a[href="/en/blog/heli-beauty-studio-case-study"]').click();
+  await expect(page.locator('main h2 a[href="/en/blog/heli-beauty-studio-case-study"]')).toBeVisible();
+  await page.locator('main h2 a[href="/en/blog/heli-beauty-studio-case-study"]').click();
   await expect(page).toHaveURL(/\/en\/blog\/heli-beauty-studio-case-study$/);
   await expect(page.locator('time')).toHaveAttribute('datetime', '2026-11-09');
 
   await page.goto('/fa/blog');
-  await expect(page.locator('main h3 a[href="/fa/blog/heli-beauty-studio-case-study"]')).toBeVisible();
+  await expect(page.locator('main h2 a[href="/fa/blog/heli-beauty-studio-case-study"]')).toBeVisible();
 });
 
 test('Persian article renders RTL', async ({ page }) => {

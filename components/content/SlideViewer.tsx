@@ -50,6 +50,7 @@ export function SlideViewer({
         alt={`${label} · ${index + 1}/${slides.length}`}
         width={1280}
         height={720}
+        sizes="(min-width: 1024px) 1024px, 100vw"
         priority={index === 0}
         loading={index === 0 ? undefined : 'lazy'}
         className="w-full rounded-lg"

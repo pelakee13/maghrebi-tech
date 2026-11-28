@@ -38,11 +38,18 @@ export default async function PortfolioPage({ params }: Props) {
 
   return (
     <Section title={t('title')} lead={t('lead')} headingLevel={1}>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map(({ meta, body }) => (
-          <Card key={meta.id} id={meta.id} className="flex flex-col gap-4">
+          <Card key={meta.id} id={meta.id} className="flex h-full flex-col gap-4">
             {meta.image && (
-              <Image src={meta.image} alt={meta.imageAlt ?? ''} width={640} height={360} className="aspect-[16/9] w-full rounded-xl object-cover" />
+              <Image
+                src={meta.image}
+                alt={meta.imageAlt ?? ''}
+                width={640}
+                height={360}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="aspect-[16/9] w-full rounded-xl object-cover"
+              />
             )}
             {meta.gallery && <ProjectGallery images={meta.gallery} title={meta.title} />}
             <Badge className="self-start">{pt(meta.type)}</Badge>
