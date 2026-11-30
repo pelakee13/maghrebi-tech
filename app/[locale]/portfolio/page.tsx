@@ -76,6 +76,14 @@ export default async function PortfolioPage({ params }: Props) {
                 </ButtonLink>
               </div>
             )}
+            {/* The invitation is a standalone page served by a route handler. */}
+            {meta.id === 'wedding-invitation' && (
+              <div>
+                <ButtonLink href="/portfolio/wedding-invitation">
+                  {locale === 'fa' ? 'مشاهدهٔ دعوت‌نامهٔ زنده' : 'Open the live invitation'}
+                </ButtonLink>
+              </div>
+            )}
             {(meta.caseStudySlug || meta.githubUrl) && (
               <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
                 {meta.caseStudySlug && (
