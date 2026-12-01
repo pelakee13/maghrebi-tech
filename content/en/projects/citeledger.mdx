@@ -1,0 +1,29 @@
+---
+id: citeledger
+order: 7
+title: "CiteLedger"
+type: tool
+summary: "A Python tool that turns a verified retraction into a review queue: it shows which sentences in a report still rely on the retracted paper, and where."
+role: "Design and development"
+problem: "After a paper is retracted, an author has to find which sentences in their report still rely on it."
+solution: "CiteLedger reads the report, checks each citation against the retraction notice, and opens a review case for every sentence that depends on the retracted work."
+impact: "Two review cases from three citations"
+techStack: ["Python", "SQLite", "Crossref"]
+result: "A real run: 3 citations, 2 review cases, 1 historical mention. Re-delivery creates 0 duplicates."
+url: "https://www.youtube.com/watch?v=2w5WX0nohIU"
+urlLabel: "Watch the 19-second demo"
+githubUrl: "https://github.com/pelakee13/CiteLedger"
+tags: ["Python", "Research"]
+---
+
+*Working sample.*
+
+CiteLedger is for a research team whose report cites a paper that was later retracted. It reads the report, ties each inline DOI back to its passage, and opens a local review case for every citation that depends on the retracted work. Clear historical mentions go to the audit log, not the queue.
+
+A real run against a Nature retraction notice (10.1038/s41586-022-05294-9) classified 3 citations and opened 2 review cases:
+
+- **Evidence, materials.md line 3:** "Our design estimate depends on the published measurements [Snider et al.](https://doi.org/10.1038/s41586-020-2801-z)." The sentence relies on the retracted paper, so it needs review.
+- **Ambiguous, materials.md line 7:** "The sample appears in Appendix B [dataset discussion](https://doi.org/10.1038/s41586-020-2801-z)." Not clearly a dependency, so it also opens a case for a human to decide.
+- **Historical, materials.md line 5:** "The timeline records when the authors first announced the claim [source](https://doi.org/10.1038/s41586-020-2801-z)." A mention of the past, logged in the audit trail with no case.
+
+Each case carries the sentence text, its file and line, and the retraction notice it came from. Delivering the same notice again creates 0 new cases and reuses the 2 existing ones. The example report is invented English prose; the retraction notice and the article identifiers are real.

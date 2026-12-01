@@ -1,0 +1,40 @@
+---
+id: weightdiff
+order: 8
+title: "WeightDiff"
+type: tool
+summary: "A replay tool for Bittensor subnet developers: before changing a scoring rule, see who it would have affected and why, on historical data."
+role: "Design and development"
+problem: "A subnet developer changing a scoring rule cannot see who it would have affected, or why, before deploying it."
+solution: "WeightDiff replays the same historical report under the old and the new rule, and shows each miner's change with the jobs behind it."
+impact: "358 of 395 tasks changed; ranking unchanged"
+techStack: ["Python", "Bittensor"]
+result: "Historical replay of subnet 42, hour 498922: delivered 0.5 → 0.25, total 7-day weight 200.25 → 111.25, all six miners kept their rank."
+url: "https://github.com/pelakee13/WeightDiff/blob/3e3b97a1b2388b26af8b931949f5a5f7ac1b0ae5/WeightDiff-Proposal.md"
+urlLabel: "Read the technical proposal"
+githubUrl: "https://github.com/pelakee13/WeightDiff"
+tags: ["Python", "Bittensor"]
+---
+
+*Prototype · Checkpoint 1 submitted.*
+
+WeightDiff is for a developer of a Bittensor subnet who wants to know, before changing a scoring rule, who it would affect and why. It replays the same historical report under both the old and the new rule, and links every difference to the jobs that caused it.
+
+A real replay of CADmind Einstein, subnet 42, hour 498922 (1 December 2026, 10:00 UTC) changed the delivered score from 0.5 to 0.25:
+
+- 358 of 395 job rows changed their final task score.
+- Total seven-day weight fell from 200.25 to 111.25 across six miners.
+- All six miners kept their ranking.
+
+<table>
+<caption>Historical simulation: UID 290 before and after the rule change. These are validator scoring quantities, not miner earnings.</caption>
+<thead>
+<tr><th>Miner</th><th>Cumulative weight</th><th>Final vector entry</th></tr>
+</thead>
+<tbody>
+<tr><td>UID 290, before</td><td>0.25</td><td>62</td></tr>
+<tr><td>UID 290, after</td><td>0.25</td><td>110</td></tr>
+</tbody>
+</table>
+
+The cumulative weight stayed at 0.25 while the vector entry rose from 62 to 110: a normalization effect of the replay, not a change in the miner's own scores. The total fell by 89.0 instead of 89.5 because two jobs were delivered before the window and downloaded inside it; each in-window download contributes +0.75 instead of +0.5 under the new rule.
