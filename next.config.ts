@@ -12,6 +12,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
+  // The wedding invitation plays real piano samples from data: URIs.
+  "media-src 'self' data:",
   "connect-src 'self'",
   'frame-src https://challenges.cloudflare.com',
   "frame-ancestors 'none'",
