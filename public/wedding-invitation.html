@@ -70,15 +70,17 @@
 
       /* ---------- Cover (reference layout: full-width photo, soft fade, centered text) ---------- */
       #cover{
-        position:fixed; inset:0; z-index:60; overflow-y:auto;
+        position:fixed; inset:0; z-index:60; overflow:hidden;
+        height:100vh; height:100svh;
+        display:flex; flex-direction:column;
         background:var(--ivory); color:var(--ink);
         text-align:center;
-        transition:transform 1s cubic-bezier(.7,0,.2,1), opacity 1s ease;
+        transition:transform 1.6s cubic-bezier(.22,1,.36,1), opacity 1.6s cubic-bezier(.22,1,.36,1);
       }
-      #cover.open{ transform:translateY(-100%); opacity:.4; pointer-events:none; }
-      .cover-photo{ margin:0; position:relative; }
+      #cover.open{ transform:translateY(-100%); opacity:0; pointer-events:none; }
+      .cover-photo{ margin:0; position:relative; flex:1 1 auto; min-height:0; }
       .cover-photo img{
-        width:100%; height:min(46vh,440px); object-fit:cover; object-position:50% 22%;
+        width:100%; height:100%; object-fit:cover; object-position:50% 22%;
         filter:sepia(.05) saturate(.97);
         -webkit-mask-image:linear-gradient(to bottom, #000 55%, transparent 99%);
         mask-image:linear-gradient(to bottom, #000 55%, transparent 99%);
@@ -88,11 +90,11 @@
         background:linear-gradient(to top, var(--ivory) 0%, rgba(255,254,251,.5) 18%, rgba(255,254,251,0) 45%);
       }
       .cover-text{
-        position:relative; z-index:1;
+        position:relative; z-index:1; flex:0 0 auto;
         display:flex; flex-direction:column; align-items:center;
-        padding:.2rem 1.25rem 3.4rem; margin-top:-1.8rem;
+        padding:0 1.25rem 2.8rem; margin-top:-3rem;
       }
-      #cover #openBtn{ margin-top:1.9rem; }
+      #cover #openBtn{ margin-top:0; }
 
       /* ---------- Shared cover / hero text (reference typography) ---------- */
       .invite-line{
@@ -181,7 +183,6 @@
         transition:transform .25s ease, background .25s ease;
       }
       #openBtn:hover{ background:var(--brown); transform:translateY(-2px); }
-      #cover .cover-hint{ margin:1.1rem 0 0; color:var(--ink-soft); font-size:.85rem; }
 
       /* ---------- Layout ---------- */
       .wrap{ max-width:1060px; margin:0 auto; padding:0 1.25rem; }
@@ -198,52 +199,32 @@
         width:110px; margin:1rem auto 0; border:none; border-top:1px solid var(--gold-mid);
       }
 
-      .reveal{ opacity:0; transform:translateY(10px); transition:opacity 1.5s cubic-bezier(.22,.61,.36,1), transform 1.5s cubic-bezier(.22,.61,.36,1); transition-delay:var(--rd,0s); }
-      .reveal.in{ opacity:1; transform:none; }
-      /* a block that was scrolled past before its fade could play is shown at
-         once instead: a section must never sit blank on screen. The instant
-         safety net covers the pieces inside the block too, in both shapes:
-         pieces inside a revealed ancestor, and pieces whose own container
-         is the revealed block (timeline, schedule, gallery, parents). */
-      .reveal.instant, .reveal.instant .count-box, .reveal.instant .timeline > li,
-      .reveal.instant .schedule .row, .reveal.instant .gallery figure,
-      .reveal.instant .swatches figure, .reveal.instant .parents > div,
-      .timeline.reveal.instant > li, .schedule.reveal.instant .row,
-      .gallery.reveal.instant figure, .parents.reveal.instant > div,
-      .count-grid.reveal.instant .count-box, .swatches.reveal.instant figure{
-        transition:none !important; opacity:1 !important; transform:none !important;
+      /* Entrance motion keeps the existing typography and section layout. */
+      @keyframes invitation-appear {
+        from { opacity:0; translate:0 7px; }
+        to   { opacity:1; translate:0 0; }
       }
-      /* pieces inside a block fade in one by one, gently, after the block itself */
-      .count-grid .count-box, .timeline > li, .schedule .row,
-      .gallery figure, .swatches figure, .parents > div{
-        opacity:0; transform:translateY(8px);
-        transition:opacity 1.5s cubic-bezier(.22,.61,.36,1), transform 1.5s cubic-bezier(.22,.61,.36,1);
+      @media (prefers-reduced-motion: no-preference) {
+        .cover-text > :is(p,h1) {
+          animation:invitation-appear 1.25s ease-in-out backwards;
+        }
+        .cover-text > :nth-child(2) { animation-delay:80ms; }
+        .cover-text > :nth-child(n+3) { animation-delay:160ms; }
+        .motion-wait { opacity:0; }
+        .motion-show {
+          animation:invitation-appear 1.25s cubic-bezier(.32,.04,.32,1)
+                    var(--entry-delay,0ms) backwards;
+        }
+        .motion-wait:focus-within { opacity:1; }
+        body.opened section > .wrap, body.opened .hero {
+          opacity:var(--section-opacity,1);
+        }
+        #cover { transition:opacity 1.05s ease-in-out, transform 1.05s ease-in-out; }
+        #cover.open { transform:translateY(-8px); }
       }
-      .reveal.in .count-box, .reveal.in .timeline > li, .reveal.in .schedule .row,
-      .reveal.in .gallery figure, .reveal.in .swatches figure, .reveal.in .parents > div,
-      .timeline.reveal.in > li, .schedule.reveal.in .row,
-      .gallery.reveal.in figure, .parents.reveal.in > div{
-        opacity:1; transform:none; transition-delay:.1s;
-      }
-      .reveal.in .count-box:nth-child(2), .reveal.in .timeline > li:nth-child(2), .reveal.in .schedule .row:nth-child(2),
-      .reveal.in .gallery figure:nth-child(2), .reveal.in .swatches figure:nth-child(2), .reveal.in .parents > div:nth-child(2),
-      .timeline.reveal.in > li:nth-child(2), .schedule.reveal.in .row:nth-child(2),
-      .gallery.reveal.in figure:nth-child(2), .parents.reveal.in > div:nth-child(2){ transition-delay:.2s; }
-      .reveal.in .count-box:nth-child(3), .reveal.in .timeline > li:nth-child(3), .reveal.in .schedule .row:nth-child(3),
-      .reveal.in .gallery figure:nth-child(3), .reveal.in .swatches figure:nth-child(3),
-      .timeline.reveal.in > li:nth-child(3), .schedule.reveal.in .row:nth-child(3),
-      .gallery.reveal.in figure:nth-child(3){ transition-delay:.3s; }
-      .reveal.in .count-box:nth-child(4), .reveal.in .schedule .row:nth-child(4),
-      .reveal.in .swatches figure:nth-child(4),
-      .schedule.reveal.in .row:nth-child(4){ transition-delay:.4s; }
-      .reveal.in .schedule .row:nth-child(5), .reveal.in .swatches figure:nth-child(5),
-      .schedule.reveal.in .row:nth-child(5){ transition-delay:.5s; }
-      @media (prefers-reduced-motion: reduce){
-        html{ scroll-behavior:auto; }
-        .reveal{ opacity:1; transform:none; transition:none; }
-        .count-grid .count-box, .timeline > li, .schedule .row,
-        .gallery figure, .swatches figure, .parents > div{ opacity:1; transform:none; transition:none; }
-        #cover{ transition:none; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior:auto; }
+        #cover { transition:none; }
       }
 
       /* ---------- Hero ---------- */
@@ -264,7 +245,6 @@
         padding:.4rem 1.25rem 3.4rem; margin-top:-2.2rem;
       }
       .hero .divider{ margin-top:1.35rem; }
-
       /* ---------- Countdown ---------- */
       .countdown-sec{ background:var(--ivory-3); color:var(--ink); border-block:3px double var(--gold); }
       .countdown-sec .sec-head h2{ color:var(--gold-dark); }
@@ -437,27 +417,15 @@
         .count-grid{ grid-template-columns:repeat(4,1fr); gap:.5rem; }
         .parents{ grid-template-columns:1fr; }
 
-        /* Cover: everything (photo, names, open button) fits in the first
-           screen on phones, no scrolling needed. The photo is the flexible
-           part and shrinks if the text block needs the room. */
-        #cover{ height:100vh; height:100svh; display:flex; flex-direction:column; overflow:hidden; }
-        #cover .cover-photo{ flex:0 1 auto; height:26svh; min-height:104px; }
+        /* Cover: only the couple photo and the open button. The photo is
+           the flexible part and fills the screen above the button. */
+        #cover .cover-photo{ flex:1 1 auto; min-height:0; }
         #cover .cover-photo img{ height:100%; }
         #cover .cover-text{
-          flex:1 1 auto; min-height:0; justify-content:center;
-          padding:.1rem 1rem 1rem; margin-top:-1.1rem;
+          flex:0 0 auto; justify-content:center;
+          padding:0 1rem 1.6rem; margin-top:-2.6rem;
         }
-        #cover .invite-fa{ font-size:.95rem; line-height:1.75; margin-bottom:.2rem; }
-        #cover .invite-line{ font-size:1.02rem; line-height:1.45; }
-        #cover .names-fa{ font-size:clamp(2.5rem,12.5vw,3.4rem); line-height:1.9; margin-top:0; }
-        #cover .script-names{ font-size:1.6rem; }
-        #cover .divider{ margin:.55rem auto .45rem; }
-        #cover .date-fa{ font-size:1rem; margin-bottom:.1rem; }
-        #cover .date-en{ font-size:1.12rem; }
-        #cover .venue-fa{ font-size:.92rem; margin-top:.35rem; }
-        #cover .venue-en{ font-size:.98rem; }
-        #cover #openBtn{ margin-top:1rem; }
-        #cover .cover-hint{ margin-top:.6rem; font-size:.8rem; }
+        #cover #openBtn{ margin-top:0; }
       }
     </style>
   </head>
@@ -470,25 +438,7 @@
         <div class="shade"></div>
       </figure>
       <div class="cover-text">
-        <p class="invite-fa">با قلبی سرشار از شادی، شما را به جشن عروسی‌مان دعوت می‌کنیم</p>
-        <p class="invite-line">You are invited to<br />the wedding celebration of</p>
-        <h1 class="names-fa">درسا <span>و</span> آراد</h1>
-        <p class="script-names">Dorsa <span>&amp;</span> Arad</p>
-        <div class="divider" aria-hidden="true">
-          <svg viewBox="0 0 320 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <path d="M6 12 H128" />
-            <path d="M192 12 H314" />
-            <path d="M160 5 L166 12 L160 19 L154 12 Z" />
-            <path d="M153 12 C145 3 131 4 132 10.5 C132.8 15.5 140.5 16 141.5 10.5" />
-            <path d="M167 12 C175 3 189 4 188 10.5 C187.2 15.5 179.5 16 178.5 10.5" />
-          </svg>
-        </div>
-        <p class="date-fa">جمعه ۲۶ آذر ۱۴۰۶ · ساعت ۱۸:۰۰</p>
-        <p class="date-en">Friday, December 17, 2027 · 6:00 PM</p>
-        <p class="venue-fa">باغ‌تالار سروستان، فشم، تهران</p>
-        <p class="venue-en">Sarvestan Garden Hall, Fasham, Tehran</p>
         <button id="openBtn" type="button">باز کردن دعوت‌نامه</button>
-        <p class="cover-hint">با باز کردن دعوت‌نامه، موسیقی ملایم پیانو هم پخش می‌شود</p>
       </div>
       <svg class="floral-line fl-left" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 236 C34 178 44 116 42 52" />
@@ -1053,11 +1003,11 @@
         var cover = document.getElementById("cover");
         document.getElementById("openBtn").addEventListener("click", function () {
           startMusic();
+          startReveals();
           cover.classList.add("open");
           document.body.style.overflow = "";
           setTimeout(function () {
             cover.style.display = "none";
-            startReveals();
           }, 1100);
         });
         document.body.style.overflow = "hidden";
@@ -1087,75 +1037,59 @@
         }
         tick();
 
-        // Reveal on scroll: blocks within a section fade in one after another.
-        // Observing starts only after the cover has opened, so the fades
-        // never run hidden behind the cover. The fade is triggered well
-        // before a block reaches the screen (rootMargin), so it is already
-        // gently under way as the block arrives, and a scroll safety net
-        // below makes sure no block is ever left blank, however fast the
-        // guest scrolls.
-        document.querySelectorAll("section").forEach(function (sec) {
-          sec.querySelectorAll(".reveal").forEach(function (el, i) {
-            el.style.setProperty("--rd", (i * 0.12).toFixed(2) + "s");
-          });
-        });
-        var revealsStarted = false;
+        // Reveal each line or photograph when it is actually in view.
         function startReveals() {
-          if (revealsStarted) return;
-          revealsStarted = true;
-          var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-          function show(el, instant) {
-            if (instant) el.classList.add("instant");
-            el.classList.add("in");
-            var i = pending.indexOf(el);
-            if (i >= 0) pending.splice(i, 1);
-          }
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              // A block that is already well into the screen when the
-              // observer fires (a fast jump landed on it) is shown at once;
-              // one still entering from below keeps its gentle fade.
-              var r = e.boundingClientRect;
-              var jumped = r.bottom < 0 || r.top < window.innerHeight * 0.45;
-              show(e.target, jumped);
-              io.unobserve(e.target);
+          if (document.body.classList.contains("opened")) return;
+          document.body.classList.add("opened");
+          var preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+          if (preference.matches || !("IntersectionObserver" in window)) return;
+
+          var elements = document.querySelectorAll([
+            ".hero figure", ".hero-text > *", ".sec-head > *", ".count-box",
+            ".invite-text > p", ".parents > div", ".story-photo", ".timeline > li",
+            ".schedule .row", ".venue-photo", ".venue-grid > .reveal > *",
+            ".dress > p", ".swatches figure", ".gallery figure", ".rsvp-card",
+            "footer > p"
+          ].join(","));
+          var observer = new IntersectionObserver(function (entries) {
+            var group = 0;
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var item = entry.target;
+              item.style.setProperty("--entry-delay", Math.min(group++, 3) * 95 + "ms");
+              item.classList.remove("motion-wait");
+              item.classList.add("motion-show");
+              observer.unobserve(item);
             });
-          }, { rootMargin: "0px 0px 55% 0px", threshold: 0 });
-          pending.slice().forEach(function (el) { io.observe(el); });
-          // Safety net: on every scroll frame, anything already on screen
-          // is revealed, and anything scrolled past is shown at once. A
-          // large jump since the last frame means the guest teleported:
-          // everything in view is shown instantly, inner pieces included,
-          // so nothing on screen can be left sitting at zero.
-          var ticking = false;
-          var lastY = window.scrollY;
-          var settleTimer = null;
-          function sweep(force) {
-            ticking = false;
-            var vh = window.innerHeight;
-            var y = window.scrollY;
-            var jumped = Math.abs(y - lastY) > vh * 0.5;
-            lastY = y;
-            pending.slice().forEach(function (el) {
-              var r = el.getBoundingClientRect();
-              if (r.bottom < 0) { show(el, true); io.unobserve(el); }
-              else if (r.top < vh) {
-                show(el, !!(force || jumped || r.bottom <= vh || r.top < vh * 0.45));
-                io.unobserve(el);
-              }
+          }, { threshold:0, rootMargin:"0px" });
+          elements.forEach(function (item) {
+            item.classList.add("motion-wait");
+            observer.observe(item);
+          });
+
+          // Blend adjacent sections over the edges of the natural scroll.
+          // Long sections stay fully legible while their content is being read.
+          var sections = Array.from(document.querySelectorAll("body > section"));
+          var scheduled = false;
+          function blend() {
+            scheduled = false;
+            var height = window.innerHeight;
+            var band = Math.max(1, height * .22);
+            var values = sections.map(function (section) {
+              var rect = section.getBoundingClientRect();
+              var progress = Math.max(0, Math.min(1, rect.bottom / band, (height - rect.top) / band));
+              return (progress * progress * (3 - 2 * progress)).toFixed(3);
+            });
+            sections.forEach(function (section, i) {
+              section.style.setProperty("--section-opacity", values[i]);
             });
           }
-          window.addEventListener("scroll", function () {
-            if (!ticking) { ticking = true; requestAnimationFrame(function () { sweep(false); }); }
-            // once scrolling settles, sweep once more with force: any block
-            // still pending while on screen is shown instantly, so a fast
-            // scroll can never leave a visible section blank
-            if (settleTimer) clearTimeout(settleTimer);
-            settleTimer = setTimeout(function () { sweep(true); }, 250);
-          }, { passive: true });
-          window.addEventListener("resize", function () { sweep(false); });
-          sweep(false);
+          function scheduleBlend() {
+            if (!scheduled) { scheduled = true; requestAnimationFrame(blend); }
+          }
+          window.addEventListener("scroll", scheduleBlend, { passive:true });
+          window.addEventListener("resize", scheduleBlend);
+          blend();
         }
 
         // RSVP
