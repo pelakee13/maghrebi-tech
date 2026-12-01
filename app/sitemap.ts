@@ -4,7 +4,7 @@ import { getArticles, getCounterpartSlug } from '@/lib/content';
 import { getPublishedSessions } from '@/lib/course-data';
 import { site } from '@/lib/site';
 
-const STATIC_PATHS = ['', '/about', '/services', '/portfolio', '/portfolio/wedding-invitation', '/courses', '/blog', '/resume', '/contact'];
+const STATIC_PATHS = ['', '/about', '/services', '/portfolio', '/portfolio/wedding-invitation', '/portfolio/citeledger', '/portfolio/weightdiff', '/courses', '/blog', '/resume', '/contact'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

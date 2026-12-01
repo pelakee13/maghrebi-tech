@@ -46,7 +46,7 @@ export default async function HomePage({ params }: Props) {
   // showcase section directly after the hero; listing it again in Featured
   // work duplicated it on the home page.
   const projects = allProjects.filter((p) => p.featured && !p.consumer && p.id !== 'running-app');
-  const typeLabels = { 'web-app': pt('web-app'), bot: pt('bot'), 'mobile-app': pt('mobile-app'), website: pt('website') };
+  const typeLabels = { 'web-app': pt('web-app'), bot: pt('bot'), 'mobile-app': pt('mobile-app'), website: pt('website'), tool: pt('tool') };
 
   return (
     <>

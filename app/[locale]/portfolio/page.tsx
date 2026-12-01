@@ -66,7 +66,7 @@ export default async function PortfolioPage({ params }: Props) {
               <span className="font-semibold">{c('role')}: </span>
               <span className="text-fg-muted">{meta.role}</span>
             </p>
-            {meta.url && <ExternalButtonLink href={meta.url}>{c('visit')}</ExternalButtonLink>}
+            {meta.url && <ExternalButtonLink href={meta.url}>{meta.urlLabel ?? c('visit')}</ExternalButtonLink>}
             {/* Buyer's journey: the personal-website entry leads straight to a
                 website-design inquiry, with the topic preselected. */}
             {meta.id === 'maghrebi-tech' && (
@@ -81,6 +81,14 @@ export default async function PortfolioPage({ params }: Props) {
               <div>
                 <ButtonLink href="/portfolio/wedding-invitation">
                   {locale === 'fa' ? 'مشاهدهٔ دعوت‌نامهٔ زنده' : 'Open the live invitation'}
+                </ButtonLink>
+              </div>
+            )}
+            {/* CiteLedger and WeightDiff have a short detail page each. */}
+            {(meta.id === 'citeledger' || meta.id === 'weightdiff') && (
+              <div>
+                <ButtonLink href={`/portfolio/${meta.id}`} variant="secondary">
+                  {t('viewDetails')}
                 </ButtonLink>
               </div>
             )}

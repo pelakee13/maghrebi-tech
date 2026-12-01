@@ -16,7 +16,7 @@ export const projectSchema = z.object({
   id: z.string().regex(kebab),
   order: z.number().int().positive(),
   title: z.string().min(3).max(60),
-  type: z.enum(['web-app', 'bot', 'mobile-app', 'website']),
+  type: z.enum(['web-app', 'bot', 'mobile-app', 'website', 'tool']),
   summary: z.string().min(10).max(260),
   role: z.string().min(3),
   result: z.string().min(10).max(200).optional(),
@@ -35,6 +35,8 @@ export const projectSchema = z.object({
   image: z.string().startsWith('/images/').optional(),
   gallery: z.array(z.string().startsWith('/images/')).max(8).optional(),
   url: z.url().optional(),
+  // Label for the primary external button (demo, proposal); falls back to "visit".
+  urlLabel: z.string().min(3).max(60).optional(),
   // Slug of the case-study article in the same locale (content/{locale}/blog/{slug}).
   caseStudySlug: z.string().regex(kebab).optional(),
   // Optional alternate links; render only when provided.
