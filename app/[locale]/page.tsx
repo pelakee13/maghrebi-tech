@@ -15,7 +15,6 @@ import { CtaBanner } from '@/components/sections/CtaBanner';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { Section } from '@/components/ui/Section';
 import { ButtonLink } from '@/components/ui/Button';
-import Image from 'next/image';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -52,36 +51,17 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={personJsonLd(locale)} />
       <JsonLd data={professionalServiceJsonLd(locale)} />
-      <Hero hero={meta.hero} />
-      {/* Running feature: outcome + portfolio link first in DOM order on mobile
-          (order classes put the image after the action on small screens).
-          The screenshot is a tall phone capture (run-1.jpg is 632x1280,
-          run-4.jpg 641x1280), so it renders at its natural aspect, capped at a phone-like width, instead of the
-          16/9 crop the landscape project images use — the weekly progress
-          and last-workout text must stay legible at mobile size. */}
+      <Hero hero={meta.hero} image={running?.image} imageAlt={running?.imageAlt} />
+      {/* Running feature: the phone screenshot now lives in the hero, so this
+          section keeps only the words (outcome + portfolio link) instead of
+          showing the same image twice. */}
       {running && (
         <Section title={running.title} lead={running.summary}>
-          <div className="flex flex-col gap-8 md:flex-row md:items-center">
-            <div className="order-1 md:order-2 md:flex-1">
-              {running.result && <p className="text-lg leading-8 text-fg">{running.result}</p>}
-              <div className="mt-6">
-                <ButtonLink href="/portfolio#running-app" variant="secondary">
-                  {c('viewAppDetails')}
-                </ButtonLink>
-              </div>
-            </div>
-            {running.image && (
-              <div className="order-2 md:order-1 md:flex-1">
-                <Image
-                  src={running.image}
-                  alt={running.imageAlt ?? ''}
-                  width={632}
-                  height={1280}
-                  sizes="(min-width: 768px) 320px, 100vw"
-                  className="mx-auto w-full max-w-[300px] rounded-xl sm:max-w-[320px]"
-                />
-              </div>
-            )}
+          {running.result && <p className="max-w-2xl text-lg leading-8 text-fg">{running.result}</p>}
+          <div className="mt-6">
+            <ButtonLink href="/portfolio#running-app" variant="secondary">
+              {c('viewAppDetails')}
+            </ButtonLink>
           </div>
         </Section>
       )}
