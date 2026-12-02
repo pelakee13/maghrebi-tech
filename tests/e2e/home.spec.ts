@@ -63,14 +63,14 @@ test('hero offers website design above the fold in both languages', async ({ pag
   await expect(page.getByRole('heading', { level: 1 })).toContainText('طراحی سایت');
 });
 
-test('Persian hero uses the new Vazirmatn copy without the eyebrow', async ({ page }) => {
+test('Hero has no eyebrow in either language', async ({ page }) => {
   await page.goto('/fa');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('طراحی سایت و اتوماسیون برای کسب‌وکارها');
   await expect(page.getByText('برای معرفی خدماتتان وب‌سایت طراحی می‌کنم و برای کارهایی مثل ثبت سفارش و نوبت‌دهی، ربات تلگرام می‌سازم.')).toBeVisible();
   await expect(page.getByText('طراحی وب‌سایت · ربات تلگرام · اتوماسیون')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'دیدن نمونه‌کارها' })).toBeVisible();
   await page.goto('/en');
-  await expect(page.getByText('Website design · Telegram bots · automation')).toHaveCount(1);
+  await expect(page.getByText('Website design · Telegram bots · automation')).toHaveCount(0);
 });
 
 test('Persian hero renders Vazirmatn at weight 600 with the primary CTA above the fold on mobile', async ({ page }) => {
