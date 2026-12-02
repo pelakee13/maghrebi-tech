@@ -54,18 +54,6 @@ export function ProjectCard({ meta, typeLabel }: { meta: ProjectMeta; typeLabel:
       <Badge className="self-start">{typeLabel}</Badge>
       <h3 className="text-lg font-semibold">{meta.title}</h3>
       <p className="text-sm leading-7 text-fg-muted">{meta.summary}</p>
-      {meta.problem && (
-        <p className="text-sm leading-6 text-fg-muted">
-          <span className="font-medium text-fg">{t('problem')}: </span>
-          {meta.problem}
-        </p>
-      )}
-      {meta.solution && (
-        <p className="text-sm leading-6 text-fg-muted">
-          <span className="font-medium text-fg">{t('built')}: </span>
-          {meta.solution}
-        </p>
-      )}
       {/* Footer pinned to the card bottom so cards in a row end at the same
           height instead of leaving uneven empty space below shorter cards. */}
       {(meta.impact || meta.result || (meta.techStack && meta.techStack.length > 0) || meta.caseStudySlug || meta.githubUrl) && (
