@@ -23,12 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) return {};
   const article = getArticle(locale, slug);
   if (!article) return {};
-  const other = routing.locales.find((l) => l !== locale)!;
-  const counterpart = getCounterpartSlug(locale, slug, other);
+  const other = routing.locales.find((l) => l !== locale);
+  const counterpart = other ? getCounterpartSlug(locale, slug, other) : undefined;
   // Only declare an alternate when a counterpart really exists.
-  const languagesOverride = counterpart
-    ? { [locale]: `${site.url}/${locale}/blog/${slug}`, [other]: `${site.url}/${other}/blog/${counterpart}` }
-    : { [locale]: `${site.url}/${locale}/blog/${slug}` };
+  const languagesOverride =
+    counterpart && other
+      ? { [locale]: `${site.url}/${locale}/blog/${slug}`, [other]: `${site.url}/${other}/blog/${counterpart}` }
+      : { [locale]: `${site.url}/${locale}/blog/${slug}` };
   return buildMetadata({
     locale,
     path: `/blog/${slug}`,

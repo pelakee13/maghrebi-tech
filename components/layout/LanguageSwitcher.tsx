@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 import { Flag } from '@/components/ui/Flag';
 
 /** counterparts[fromLocale][`section:slug`] = slug in the other locale, or null when none exists. */
@@ -13,6 +14,8 @@ export function LanguageSwitcher({ counterparts }: { counterparts: ArticleCounte
   const t = useTranslations('nav');
   const locale = useLocale();
   const pathname = usePathname(); // locale-less, e.g. /blog/my-post
+  // Single active locale (fa disabled): no language to switch to.
+  if (routing.locales.length < 2) return null;
   const other = locale === 'fa' ? 'en' : 'fa';
 
   let href = pathname;
