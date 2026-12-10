@@ -7,12 +7,12 @@ async function fill(page: import('@playwright/test').Page, name: string, email: 
 }
 
 test('invalid input shows localized field errors and keeps values', async ({ page }) => {
-  await page.goto('/fa/contact');
+  await page.goto('/en/contact');
   await page.waitForTimeout(3300); // minimum fill time
   await fill(page, 'A', 'bad', 'short');
-  await page.getByRole('button', { name: 'ارسال پیام' }).click();
-  await expect(page.getByText('نام باید حداقل ۲ نویسه باشد.')).toBeVisible();
-  await expect(page.getByText('ایمیل معتبر وارد کنید.')).toBeVisible();
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByText('Name must be at least 2 characters.')).toBeVisible();
+  await expect(page.getByText('Enter a valid email address.')).toBeVisible();
   await expect(page.locator('#message')).toHaveValue('short');
 });
 
@@ -43,7 +43,7 @@ test('?service=website-design preselects the topic', async ({ page }) => {
 test('?service= maps service ids to topics', async ({ page }) => {
   await page.goto('/en/contact?service=telegram-bots');
   await expect(page.locator('#projectType')).toHaveValue('telegram-bot');
-  await page.goto('/fa/contact?service=ai-training');
+  await page.goto('/en/contact?service=ai-training');
   await expect(page.locator('#projectType')).toHaveValue('training');
 });
 

@@ -49,31 +49,31 @@ test(`home shows hero, ${serviceCount} services, tech stack, ${featuredCount} fe
   await expect(page).toHaveURL(/\/en\/contact$/);
 });
 
-test('header shows the name without a trailing dot and both flags next to the switcher', async ({ page }) => {
+test('header shows the name and no language switcher while fa is disabled', async ({ page }) => {
   await page.goto('/en');
   const brand = page.locator('header a').first();
   expect((await brand.innerText()).trim()).toBe('Amin Maghrebi');
-  await expect(page.locator('a[hreflang=fa] svg')).toHaveCount(2);
+  await expect(page.locator('a[hreflang]')).toHaveCount(0);
 });
 
-test('hero offers website design above the fold in both languages', async ({ page }) => {
+test('hero offers website design above the fold', async ({ page }) => {
   await page.goto('/en');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('websites');
-  await page.goto('/fa');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('طراحی سایت');
 });
 
-test('Hero has no eyebrow in either language', async ({ page }) => {
-  await page.goto('/fa');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('طراحی سایت و اتوماسیون برای کسب‌وکارها');
-  await expect(page.getByText('برای معرفی خدماتتان وب‌سایت طراحی می‌کنم و برای کارهایی مثل ثبت سفارش و نوبت‌دهی، ربات تلگرام می‌سازم.')).toBeVisible();
-  await expect(page.getByText('طراحی وب‌سایت · ربات تلگرام · اتوماسیون')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'دیدن نمونه‌کارها' })).toBeVisible();
+test('fa home returns 404 while fa is disabled', async ({ page }) => {
+  const res = await page.goto('/fa');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByText('404')).toBeVisible();
+});
+
+test('Hero has no eyebrow', async ({ page }) => {
   await page.goto('/en');
   await expect(page.getByText('Website design · Telegram bots · automation')).toHaveCount(0);
 });
 
-test('Persian hero renders Vazirmatn at weight 600 with the primary CTA above the fold on mobile', async ({ page }) => {
+// fa disabled 2026-12-10: Persian hero test skipped until fa returns.
+test.skip('Persian hero renders Vazirmatn at weight 600 with the primary CTA above the fold on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 844 });
   await page.goto('/fa');
   const h1 = page.getByRole('heading', { level: 1 });

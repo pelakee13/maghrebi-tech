@@ -10,7 +10,7 @@ function countFiles(dir: string): number {
 const serviceCount = countFiles('services');
 const projectCount = countFiles('projects');
 
-for (const locale of ['fa', 'en']) {
+for (const locale of ['en']) {
   test(`/${locale}/services lists ${serviceCount} services with CTAs`, async ({ page }) => {
     await page.goto(`/${locale}/services`);
     await expect(page.locator('main h1')).toHaveCount(1);
@@ -50,16 +50,11 @@ test('portfolio anchor lands on the Heli entry', async ({ page }) => {
   await expect(page.locator('#heli-beauty-studio')).toBeVisible();
 });
 
-test('home running feature links to the running portfolio entry in the same language', async ({ page }) => {
+test('home running feature links to the running portfolio entry', async ({ page }) => {
   // The running feature is the second section; scope the assertions to it.
   await page.goto('/en');
   await expect(page.locator('#main section').nth(1).locator('h2')).toHaveText('Bilingual running workout log app');
   await expect(
     page.locator('#main section').nth(1).locator('a[href="/en/portfolio#running-app"]'),
-  ).toHaveCount(1);
-  await page.goto('/fa');
-  await expect(page.locator('#main section').nth(1).locator('h2')).toHaveText('اپلیکیشن دوزبانهٔ ثبت تمرین‌های دویدن');
-  await expect(
-    page.locator('#main section').nth(1).locator('a[href="/fa/portfolio#running-app"]'),
   ).toHaveCount(1);
 });
