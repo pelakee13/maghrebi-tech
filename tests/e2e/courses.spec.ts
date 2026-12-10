@@ -20,7 +20,8 @@ test('nav has a Courses link and the list shows all 10 sessions', async ({ page 
   await expect(page.locator('a[href="/en/courses/ai-session-10"]')).toHaveCount(2); // thumbnail + title
 });
 
-test('Persian list is RTL and has the Persian titles', async ({ page }) => {
+// fa disabled 2026-12-10: Persian list test skipped until fa returns.
+test.skip('Persian list is RTL and has the Persian titles', async ({ page }) => {
   await page.goto('/fa/courses');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByText('هوش مصنوعی از کجا آمد')).toBeVisible();
@@ -28,7 +29,7 @@ test('Persian list is RTL and has the Persian titles', async ({ page }) => {
   await expect(page.locator('header nav a', { hasText: 'آموزش‌ها' })).toHaveCount(1);
 });
 
-for (const locale of ['en', 'fa'] as const) {
+for (const locale of ['en'] as const) {
   test(`/${locale}/courses/${SLUG} shows the lesson and downloads the PDF`, async ({ page, request }) => {
     await page.goto(`/${locale}/courses/${SLUG}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -53,12 +54,10 @@ test('nonexistent lesson pages 404', async ({ page }) => {
   expect(res?.status()).toBe(404);
 });
 
-test('language switcher keeps the same session and hreflang is paired', async ({ page }) => {
+test('no fa alternate while fa is disabled', async ({ page }) => {
   await page.goto(`/en/courses/${SLUG}`);
-  await expect(page.locator('link[rel=alternate][hreflang=fa]')).toHaveAttribute('href', `https://www.maghrebi.tech/fa/courses/${SLUG}`);
-  await page.locator('a[hreflang=fa]').first().click();
-  await expect(page).toHaveURL(new RegExp(`/fa/courses/${SLUG}$`));
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('link[rel=alternate][hreflang=fa]')).toHaveCount(0);
+  await expect(page.locator('a[hreflang=fa]')).toHaveCount(0);
 });
 
 test('unknown course returns a localized 404', async ({ page }) => {

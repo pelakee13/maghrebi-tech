@@ -34,13 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const locale of routing.locales) {
-    const other = routing.locales.find((l) => l !== locale)!;
+    const other = routing.locales.find((l) => l !== locale);
     for (const a of getArticles(locale)) {
-      const counterpart = getCounterpartSlug(locale, a.meta.slug, other);
+      const counterpart = other ? getCounterpartSlug(locale, a.meta.slug, other) : undefined;
       entries.push({
         url: `${site.url}/${locale}/blog/${a.meta.slug}`,
         lastModified: a.meta.updated ?? a.meta.date,
-        ...(counterpart
+        ...(counterpart && other
           ? {
               alternates: {
                 languages: {

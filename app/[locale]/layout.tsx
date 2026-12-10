@@ -29,9 +29,10 @@ export function generateStaticParams() {
 function buildCounterparts(): ArticleCounterparts {
   const result: ArticleCounterparts = {};
   for (const from of routing.locales) {
-    const to = routing.locales.find((l) => l !== from)!;
+    // No second locale (fa disabled): blog articles have no counterpart.
+    const to = routing.locales.find((l) => l !== from);
     result[from] = Object.fromEntries([
-      ...getArticles(from).map((a) => [`blog:${a.meta.slug}`, getCounterpartSlug(from, a.meta.slug, to) ?? null] as const),
+      ...getArticles(from).map((a) => [`blog:${a.meta.slug}`, to ? getCounterpartSlug(from, a.meta.slug, to) ?? null : null] as const),
       // Course slugs are shared across locales (single source of truth).
       ...getPublishedSessions().map((s) => [`courses:${s.slug}`, s.slug] as const),
     ]);
