@@ -11,7 +11,9 @@ test('English resume downloads a PDF', async ({ page }) => {
   expect(download.suggestedFilename()).toBe('amin-maghrebi-resume-en.pdf');
 });
 
-test('Persian resume page returns 404 while fa is disabled', async ({ page }) => {
-  const res = await page.goto('/fa/resume');
-  expect(res?.status()).toBe(404);
+test('Persian download button is hidden while no Persian PDF exists', async ({ page }) => {
+  const res = await page.request.get('/resume/amin-maghrebi-resume-fa.pdf');
+  await page.goto('/fa/resume');
+  const present = res.status() === 200;
+  await expect(page.getByTestId('resume-download')).toHaveCount(present ? 1 : 0);
 });

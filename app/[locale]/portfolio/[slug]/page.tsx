@@ -28,18 +28,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) return {};
   const project = getProject(locale, slug);
   if (!project) return {};
-  const other = routing.locales.find((l) => l !== locale);
+  const other = routing.locales.find((l) => l !== locale)!;
   return buildMetadata({
     locale,
     path: `/portfolio/${slug}`,
     title: project.meta.title,
     description: project.meta.summary,
-    languagesOverride: other
-      ? {
-          [locale]: `${site.url}/${locale}/portfolio/${slug}`,
-          [other]: `${site.url}/${other}/portfolio/${slug}`,
-        }
-      : { [locale]: `${site.url}/${locale}/portfolio/${slug}` },
+    languagesOverride: {
+      [locale]: `${site.url}/${locale}/portfolio/${slug}`,
+      [other]: `${site.url}/${other}/portfolio/${slug}`,
+    },
   });
 }
 
