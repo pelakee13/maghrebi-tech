@@ -49,11 +49,17 @@ test(`home shows hero, ${serviceCount} services, tech stack, ${featuredCount} fe
   await expect(page).toHaveURL(/\/en\/contact$/);
 });
 
-test('header shows the name without a trailing dot and both flags next to the switcher', async ({ page }) => {
+test('header shows the name without a trailing dot and a text-only language switcher', async ({ page }) => {
   await page.goto('/en');
   const brand = page.locator('header a').first();
   expect((await brand.innerText()).trim()).toBe('Amin Maghrebi');
-  await expect(page.locator('a[hreflang=fa] svg')).toHaveCount(2);
+  const switcher = page.locator('a[hreflang=fa]').first();
+  await expect(switcher).toHaveText('فارسی');
+  await expect(switcher.locator('svg')).toHaveCount(0);
+  await page.goto('/fa');
+  const faSwitcher = page.locator('a[hreflang=en]').first();
+  await expect(faSwitcher).toHaveText('English');
+  await expect(faSwitcher.locator('svg')).toHaveCount(0);
 });
 
 test('hero offers website design above the fold in both languages', async ({ page }) => {
