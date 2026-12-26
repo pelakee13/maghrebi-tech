@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 316" role="img">
+<style>text{font-family:Inter,system-ui,sans-serif}.t{font-size:26px;font-weight:600;fill:#e6f1ff}.s{font-size:17px;fill:#9db2ce}.lbl{font-size:19px;font-weight:600;fill:#e6f1ff}text{text-anchor:middle}</style>
+<rect x="1" y="1" width="838" height="314" rx="16" fill="#0f2342" stroke="#1f3a66"/>
+<rect x="30" y="36" width="360" height="104" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="210" y="84">Traditional</text>
+<text class="s" x="210" y="116">physics rules written by hand</text>
+<rect x="510" y="36" width="300" height="104" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="660" y="97">Rain prediction</text>
+<line x1="396" y1="88" x2="496" y2="88" stroke="#22d3ee" stroke-width="3"/><path d="M508 88 L496 80 L496 96 Z" fill="#22d3ee"/>
+<rect x="30" y="176" width="360" height="104" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="210" y="224">Machine learning</text>
+<text class="s" x="210" y="256">relationship learned from past data</text>
+<rect x="510" y="176" width="300" height="104" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="660" y="237">Rain prediction</text>
+<line x1="396" y1="228" x2="496" y2="228" stroke="#22d3ee" stroke-width="3"/><path d="M508 228 L496 220 L496 236 Z" fill="#22d3ee"/>
+</svg>

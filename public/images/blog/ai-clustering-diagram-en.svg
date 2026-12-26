@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 316" role="img">
+<style>text{font-family:Inter,system-ui,sans-serif}.t{font-size:26px;font-weight:600;fill:#e6f1ff}.s{font-size:17px;fill:#9db2ce}.lbl{font-size:19px;font-weight:600;fill:#e6f1ff}text{text-anchor:middle}</style>
+<rect x="1" y="1" width="838" height="314" rx="16" fill="#0f2342" stroke="#1f3a66"/>
+<circle cx="210" cy="120" r="78" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="7 6" opacity="0.7"/>
+<circle cx="141" cy="137" r="6" fill="#22d3ee"/>
+<circle cx="182" cy="125" r="6" fill="#22d3ee"/>
+<circle cx="191" cy="119" r="6" fill="#22d3ee"/>
+<circle cx="199" cy="119" r="6" fill="#22d3ee"/>
+<circle cx="207" cy="118" r="6" fill="#22d3ee"/>
+<circle cx="205" cy="131" r="6" fill="#22d3ee"/>
+<circle cx="226" cy="128" r="6" fill="#22d3ee"/>
+<circle cx="257" cy="130" r="6" fill="#22d3ee"/>
+<circle cx="258" cy="116" r="6" fill="#22d3ee"/>
+<circle cx="202" cy="114" r="6" fill="#22d3ee"/>
+<circle cx="233" cy="148" r="6" fill="#22d3ee"/>
+<circle cx="214" cy="121" r="6" fill="#22d3ee"/>
+<circle cx="210" cy="120" r="6" fill="#22d3ee"/>
+<circle cx="202" cy="122" r="6" fill="#22d3ee"/>
+<circle cx="189" cy="127" r="6" fill="#22d3ee"/>
+<circle cx="188" cy="99" r="6" fill="#22d3ee"/>
+<circle cx="430" cy="190" r="78" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 6" opacity="0.7"/>
+<circle cx="410" cy="190" r="6" fill="#fbbf24"/>
+<circle cx="424" cy="215" r="6" fill="#fbbf24"/>
+<circle cx="495" cy="189" r="6" fill="#fbbf24"/>
+<circle cx="430" cy="189" r="6" fill="#fbbf24"/>
+<circle cx="429" cy="193" r="6" fill="#fbbf24"/>
+<circle cx="455" cy="200" r="6" fill="#fbbf24"/>
+<circle cx="435" cy="148" r="6" fill="#fbbf24"/>
+<circle cx="401" cy="210" r="6" fill="#fbbf24"/>
+<circle cx="431" cy="190" r="6" fill="#fbbf24"/>
+<circle cx="430" cy="191" r="6" fill="#fbbf24"/>
+<circle cx="509" cy="150" r="6" fill="#fbbf24"/>
+<circle cx="416" cy="199" r="6" fill="#fbbf24"/>
+<circle cx="466" cy="204" r="6" fill="#fbbf24"/>
+<circle cx="425" cy="224" r="6" fill="#fbbf24"/>
+<circle cx="467" cy="208" r="6" fill="#fbbf24"/>
+<circle cx="434" cy="129" r="6" fill="#fbbf24"/>
+<circle cx="640" cy="105" r="78" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="7 6" opacity="0.7"/>
+<circle cx="640" cy="105" r="6" fill="#fb7185"/>
+<circle cx="655" cy="110" r="6" fill="#fb7185"/>
+<circle cx="646" cy="90" r="6" fill="#fb7185"/>
+<circle cx="603" cy="115" r="6" fill="#fb7185"/>
+<circle cx="641" cy="107" r="6" fill="#fb7185"/>
+<circle cx="629" cy="94" r="6" fill="#fb7185"/>
+<circle cx="655" cy="116" r="6" fill="#fb7185"/>
+<circle cx="639" cy="114" r="6" fill="#fb7185"/>
+<circle cx="649" cy="104" r="6" fill="#fb7185"/>
+<circle cx="660" cy="91" r="6" fill="#fb7185"/>
+<circle cx="653" cy="146" r="6" fill="#fb7185"/>
+<circle cx="614" cy="79" r="6" fill="#fb7185"/>
+<circle cx="659" cy="116" r="6" fill="#fb7185"/>
+<circle cx="640" cy="106" r="6" fill="#fb7185"/>
+<circle cx="642" cy="94" r="6" fill="#fb7185"/>
+<circle cx="662" cy="114" r="6" fill="#fb7185"/>
+<text class="lbl" x="420" y="292">Clustering: the model finds the groups</text>
+</svg>

@@ -2,6 +2,7 @@
 slug: ai-fundamentals-1-what-is-a-model
 title: "AI Fundamentals, Part 1: What Is an AI Model?"
 date: 2026-12-26
+updated: 2026-12-26
 summary: "What exactly is an AI model, and how does it learn from data? Part 1 of AI Fundamentals, with the rainfall example and the four main families of machine learning."
 cover: /images/blog/ai-model-diagram-en.svg
 translationKey: ai-fundamentals-1-what-is-a-model
@@ -26,6 +27,8 @@ The traditional way is to simulate the physics of the atmosphere and solve heavy
 
 The machine learning way is different: we give the model a large amount of past weather data until it learns the relationship between weather patterns and rainfall amounts. Then we give it today's weather data, and it predicts the amount of rain. Nobody wrote the rules by hand. The model found them in the data.
 
+![Two ways to predict rain: the traditional physics approach and machine learning from past data](/images/blog/ai-rainfall-diagram-en.svg)
+
 ## The four main families
 
 Models fall into four families based on how they learn.
@@ -39,21 +42,29 @@ Its two most common uses:
 - **Regression:** predicting a number. The future price of a house, the time to reach a destination, or the amount of rain in millimetres.
 - **Classification:** predicting which category something belongs to. Is this email spam or not? Does this photo contain a cat? With only two categories, like "rain" and "no rain", it is binary classification. With more, like "rain, hail, snow, sleet", it is multiclass classification.
 
+![Regression predicts a number and classification predicts a category](/images/blog/ai-supervised-diagram-en.svg)
+
 ### 2. Unsupervised learning
 
 In unsupervised learning, the data has no correct answers, and the model looks for patterns on its own. The most common technique is **clustering**: similar data points are organised into groups.
 
 The difference from classification is that we did not define the categories. A model might cluster weather data by temperature, and something like the seasons emerges from it. The model does not know what each group means. Naming the groups and giving them meaning is our job.
 
+![Clustering: the model groups similar data points without ready-made answers](/images/blog/ai-clustering-diagram-en.svg)
+
 ### 3. Reinforcement learning
 
 Reinforcement learning models learn from rewards and penalties. The model acts inside an environment, gets rewarded for good actions and penalised for bad ones, and gradually finds the strategy that earns the most reward. Training robots to walk around a room and AlphaGo learning the game of Go both come from this family.
+
+![Reinforcement learning: the agent acts and receives a reward or penalty from the environment](/images/blog/ai-reinforcement-diagram-en.svg)
 
 ### 4. Generative AI
 
 Generative AI creates new content: text, images, music, article summaries, or an edited photo. These models learn patterns in data in order to produce new data that resembles it, like a comedian who learns to imitate others by watching them.
 
-Generative models are named by their input and output: text-to-text (chatbots), text-to-image, text-to-video, text-to-code, or image-to-text. Their training usually starts unsupervised, so they learn the patterns, and is sometimes refined further with supervised or reinforcement learning for a specific task, such as summarising articles.
+Generative models are named by their input and output: text-to-text (chatbots), text-to-image, text-to-video, text-to-code, or image-to-text.
+
+![A generative model creates new output from inputs such as text, image and audio](/images/blog/ai-generative-diagram-en.svg) Their training usually starts unsupervised, so they learn the patterns, and is sometimes refined further with supervised or reinforcement learning for a specific task, such as summarising articles.
 
 ## Check yourself
 
