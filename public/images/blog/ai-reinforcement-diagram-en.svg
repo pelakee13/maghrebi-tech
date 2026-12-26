@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 296" role="img">
+<style>text{font-family:Inter,system-ui,sans-serif}.t{font-size:26px;font-weight:600;fill:#e6f1ff}.s{font-size:17px;fill:#9db2ce}.lbl{font-size:19px;font-weight:600;fill:#e6f1ff}text{text-anchor:middle}</style>
+<rect x="1" y="1" width="838" height="294" rx="16" fill="#0f2342" stroke="#1f3a66"/>
+<rect x="30" y="96" width="240" height="104" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="150" y="157">Agent</text>
+<rect x="570" y="96" width="240" height="104" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="690" y="157">Environment</text>
+<line x1="276" y1="122" x2="556" y2="122" stroke="#22d3ee" stroke-width="3"/><path d="M568 122 L556 114 L556 130 Z" fill="#22d3ee"/>
+<line x1="564" y1="174" x2="284" y2="174" stroke="#22d3ee" stroke-width="3"/><path d="M272 174 L284 166 L284 182 Z" fill="#22d3ee"/>
+<text class="s" x="420" y="108">action</text>
+<text class="s" x="420" y="200">reward or penalty</text>
+</svg>

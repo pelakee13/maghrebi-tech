@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 316" role="img">
+<style>text{font-family:Inter,system-ui,sans-serif}.t{font-size:26px;font-weight:600;fill:#e6f1ff}.s{font-size:17px;fill:#9db2ce}.lbl{font-size:19px;font-weight:600;fill:#e6f1ff}text{text-anchor:middle}</style>
+<rect x="1" y="1" width="838" height="314" rx="16" fill="#0f2342" stroke="#1f3a66"/>
+<line x1="70" y1="250" x2="70" y2="50" stroke="#1f3a66" stroke-width="2"/>
+<line x1="70" y1="250" x2="360" y2="250" stroke="#1f3a66" stroke-width="2"/>
+<line x1="85" y1="225" x2="345" y2="75" stroke="#22d3ee" stroke-width="3"/>
+<circle cx="93" cy="209" r="6" fill="#fbbf24"/>
+<circle cx="115" cy="194" r="6" fill="#fbbf24"/>
+<circle cx="131" cy="194" r="6" fill="#fbbf24"/>
+<circle cx="144" cy="191" r="6" fill="#fbbf24"/>
+<circle cx="161" cy="179" r="6" fill="#fbbf24"/>
+<circle cx="180" cy="157" r="6" fill="#fbbf24"/>
+<circle cx="202" cy="168" r="6" fill="#fbbf24"/>
+<circle cx="216" cy="140" r="6" fill="#fbbf24"/>
+<circle cx="241" cy="150" r="6" fill="#fbbf24"/>
+<circle cx="258" cy="122" r="6" fill="#fbbf24"/>
+<circle cx="281" cy="98" r="6" fill="#fbbf24"/>
+<circle cx="297" cy="96" r="6" fill="#fbbf24"/>
+<circle cx="307" cy="85" r="6" fill="#fbbf24"/>
+<circle cx="327" cy="96" r="6" fill="#fbbf24"/>
+<line x1="490" y1="250" x2="490" y2="50" stroke="#1f3a66" stroke-width="2"/>
+<line x1="490" y1="250" x2="780" y2="250" stroke="#1f3a66" stroke-width="2"/>
+<line x1="520" y1="60" x2="750" y2="240" stroke="#9db2ce" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="546" cy="117" r="6" fill="#22d3ee"/>
+<circle cx="588" cy="100" r="6" fill="#22d3ee"/>
+<circle cx="579" cy="75" r="6" fill="#22d3ee"/>
+<circle cx="535" cy="86" r="6" fill="#22d3ee"/>
+<circle cx="591" cy="104" r="6" fill="#22d3ee"/>
+<circle cx="558" cy="117" r="6" fill="#22d3ee"/>
+<circle cx="571" cy="94" r="6" fill="#22d3ee"/>
+<circle cx="601" cy="126" r="6" fill="#22d3ee"/>
+<circle cx="552" cy="116" r="6" fill="#22d3ee"/>
+<circle cx="577" cy="140" r="6" fill="#22d3ee"/>
+<circle cx="596" cy="93" r="6" fill="#22d3ee"/>
+<circle cx="618" cy="79" r="6" fill="#22d3ee"/>
+<circle cx="695" cy="217" r="6" fill="#fb7185"/>
+<circle cx="669" cy="197" r="6" fill="#fb7185"/>
+<circle cx="659" cy="210" r="6" fill="#fb7185"/>
+<circle cx="728" cy="203" r="6" fill="#fb7185"/>
+<circle cx="738" cy="184" r="6" fill="#fb7185"/>
+<circle cx="721" cy="205" r="6" fill="#fb7185"/>
+<circle cx="710" cy="194" r="6" fill="#fb7185"/>
+<circle cx="735" cy="231" r="6" fill="#fb7185"/>
+<circle cx="700" cy="210" r="6" fill="#fb7185"/>
+<circle cx="661" cy="213" r="6" fill="#fb7185"/>
+<circle cx="716" cy="234" r="6" fill="#fb7185"/>
+<circle cx="733" cy="181" r="6" fill="#fb7185"/>
+<text class="lbl" x="215" y="292">Regression: predicts a number</text>
+<text class="lbl" x="635" y="292">Classification: predicts a category</text>
+</svg>

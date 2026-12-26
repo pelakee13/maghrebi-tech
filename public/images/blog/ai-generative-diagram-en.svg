@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 296" role="img">
+<style>text{font-family:Inter,system-ui,sans-serif}.t{font-size:26px;font-weight:600;fill:#e6f1ff}.s{font-size:17px;fill:#9db2ce}.lbl{font-size:19px;font-weight:600;fill:#e6f1ff}text{text-anchor:middle}</style>
+<rect x="1" y="1" width="838" height="294" rx="16" fill="#0f2342" stroke="#1f3a66"/>
+<rect x="300" y="96" width="240" height="104" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="420" y="157">Generative model</text>
+<rect x="30" y="36" width="150" height="64" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="105" y="77">Text</text>
+<line x1="186" y1="68" x2="286" y2="68" stroke="#22d3ee" stroke-width="3"/><path d="M298 68 L286 60 L286 76 Z" fill="#22d3ee"/>
+<rect x="30" y="120" width="150" height="64" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="105" y="161">Image</text>
+<line x1="186" y1="152" x2="286" y2="152" stroke="#22d3ee" stroke-width="3"/><path d="M298 152 L286 144 L286 160 Z" fill="#22d3ee"/>
+<rect x="30" y="204" width="150" height="64" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="105" y="245">Audio</text>
+<line x1="186" y1="236" x2="286" y2="236" stroke="#22d3ee" stroke-width="3"/><path d="M298 236 L286 228 L286 244 Z" fill="#22d3ee"/>
+<rect x="660" y="36" width="150" height="64" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="735" y="77">Text</text>
+<line x1="546" y1="68" x2="646" y2="68" stroke="#22d3ee" stroke-width="3"/><path d="M658 68 L646 60 L646 76 Z" fill="#22d3ee"/>
+<rect x="660" y="120" width="150" height="64" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="735" y="161">Image</text>
+<line x1="546" y1="152" x2="646" y2="152" stroke="#22d3ee" stroke-width="3"/><path d="M658 152 L646 144 L646 160 Z" fill="#22d3ee"/>
+<rect x="660" y="204" width="150" height="64" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="735" y="245">Video</text>
+<line x1="546" y1="236" x2="646" y2="236" stroke="#22d3ee" stroke-width="3"/><path d="M658 236 L646 228 L646 244 Z" fill="#22d3ee"/>
+</svg>
