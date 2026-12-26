@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" role="img">
+<style>text{font-family:Inter,system-ui,sans-serif}.t{font-size:30px;font-weight:600;fill:#e6f1ff}.s{font-size:17px;fill:#9db2ce}text{text-anchor:middle}</style>
+<rect x="1" y="1" width="838" height="278" rx="16" fill="#0f2342" stroke="#1f3a66"/>
+<rect x="30" y="80" width="240" height="120" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="150" y="138">Data</text>
+<text class="s" x="150" y="170">past examples</text>
+<rect x="300" y="80" width="240" height="120" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="420" y="138">Model</text>
+<text class="s" x="420" y="170">learned from data</text>
+<rect x="570" y="80" width="240" height="120" rx="14" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text class="t" x="690" y="138">Prediction</text>
+<text class="s" x="690" y="170">or generated content</text>
+<line x1="276" y1="140" x2="286" y2="140" stroke="#22d3ee" stroke-width="3"/>
+<path d="M298 140 L286 132 L286 148 Z" fill="#22d3ee"/>
+<line x1="546" y1="140" x2="556" y2="140" stroke="#22d3ee" stroke-width="3"/>
+<path d="M568 140 L556 132 L556 148 Z" fill="#22d3ee"/>
+</svg>

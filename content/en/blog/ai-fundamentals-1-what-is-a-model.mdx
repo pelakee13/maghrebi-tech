@@ -1,0 +1,72 @@
+---
+slug: ai-fundamentals-1-what-is-a-model
+title: "AI Fundamentals, Part 1: What Is an AI Model?"
+date: 2026-12-26
+summary: "What exactly is an AI model, and how does it learn from data? Part 1 of AI Fundamentals, with the rainfall example and the four main families of machine learning."
+cover: /images/blog/ai-model-diagram-en.svg
+translationKey: ai-fundamentals-1-what-is-a-model
+draft: false
+---
+
+Live translation, song recommendations, weather forecasts, the sentence your phone finishes while you type. Behind all of them sits one simple idea: instead of writing rules for every task, we give software data and let it find the relationships itself. This series, AI Fundamentals, starts right there and builds step by step. Part 1 asks one question: what exactly is an AI model?
+
+## What is a model?
+
+Machine learning means training a piece of software, called a **model**, to make predictions or create new content from data. The model has no ready-made rules. It learns from past examples what relates to what. That learning is called **training**. Once trained, we feed it new data and get an output back: a prediction, or a new piece of text, image, audio or video.
+
+![Past data teaches the model, and the model predicts or creates content for new data](/images/blog/ai-model-diagram-en.svg)
+
+So a model is not a piece of hardware, and it is not a miniature copy of the thing being studied. A model is a mathematical relationship derived from data, which the system uses to make predictions.
+
+## The rainfall example: two ways to answer one question
+
+Suppose we want an app that predicts how much rain will fall. There are two ways to build it.
+
+The traditional way is to simulate the physics of the atmosphere and solve heavy fluid dynamics equations. It can be done, but it is extremely hard and expensive.
+
+The machine learning way is different: we give the model a large amount of past weather data until it learns the relationship between weather patterns and rainfall amounts. Then we give it today's weather data, and it predicts the amount of rain. Nobody wrote the rules by hand. The model found them in the data.
+
+## The four main families
+
+Models fall into four families based on how they learn.
+
+### 1. Supervised learning
+
+In supervised learning, the data comes with the correct answers attached. It is like a student practising with old exams and their answer keys. After enough practice, the student is ready for a new exam. It is "supervised" because a human gave the system the known correct results.
+
+Its two most common uses:
+
+- **Regression:** predicting a number. The future price of a house, the time to reach a destination, or the amount of rain in millimetres.
+- **Classification:** predicting which category something belongs to. Is this email spam or not? Does this photo contain a cat? With only two categories, like "rain" and "no rain", it is binary classification. With more, like "rain, hail, snow, sleet", it is multiclass classification.
+
+### 2. Unsupervised learning
+
+In unsupervised learning, the data has no correct answers, and the model looks for patterns on its own. The most common technique is **clustering**: similar data points are organised into groups.
+
+The difference from classification is that we did not define the categories. A model might cluster weather data by temperature, and something like the seasons emerges from it. The model does not know what each group means. Naming the groups and giving them meaning is our job.
+
+### 3. Reinforcement learning
+
+Reinforcement learning models learn from rewards and penalties. The model acts inside an environment, gets rewarded for good actions and penalised for bad ones, and gradually finds the strategy that earns the most reward. Training robots to walk around a room and AlphaGo learning the game of Go both come from this family.
+
+### 4. Generative AI
+
+Generative AI creates new content: text, images, music, article summaries, or an edited photo. These models learn patterns in data in order to produce new data that resembles it, like a comedian who learns to imitate others by watching them.
+
+Generative models are named by their input and output: text-to-text (chatbots), text-to-image, text-to-video, text-to-code, or image-to-text. Their training usually starts unsupervised, so they learn the patterns, and is sometimes refined further with supervised or reinforcement learning for a specific task, such as summarising articles.
+
+## Check yourself
+
+**Question 1: What is a model in machine learning?**
+
+A mathematical relationship derived from data that the system uses to make predictions. Not hardware, and not a small copy of the thing being studied.
+
+**Question 2: To predict energy usage for a commercial building, do you need regression or classification?**
+
+Regression, because energy usage is measured in kilowatt-hours. The output is a number, not a category.
+
+## Wrapping up
+
+The model is the heart of machine learning: it learns from past data, then predicts or creates for new data. We also met its four families: supervised, unsupervised, reinforcement and generative. In the next parts we will open each one up in more depth.
+
+Source for this part: [Google's Introduction to Machine Learning course](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml)
